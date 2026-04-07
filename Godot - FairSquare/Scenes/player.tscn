@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3 uid="uid://cto4ib1rlyonn"]
+[gd_scene load_steps=18 format=3 uid="uid://cto4ib1rlyonn"]
 
 [ext_resource type="Script" uid="uid://bk28cg0pyqf18" path="res://Scripts/player.gd" id="1_cvnsp"]
 [ext_resource type="Texture2D" uid="uid://dt7i10xli7v4l" path="res://Assets/ColorPallette.png" id="1_v0iea"]
@@ -149,15 +149,14 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_qqcod"]
-size = Vector2(32, 32)
-
 [node name="Player" type="CharacterBody2D"]
 script = ExtResource("1_cvnsp")
 
 [node name="Animation" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_fd4e3")
-animation = &"red"
+animation = &"purple"
+autoplay = "purple"
+frame_progress = 0.8978342
 
-[node name="Hitbox" type="CollisionShape2D" parent="."]
-shape = SubResource("RectangleShape2D_qqcod")
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
