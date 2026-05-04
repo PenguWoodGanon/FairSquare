@@ -1,7 +1,46 @@
-[gd_scene load_steps=7 format=3 uid="uid://cpo5btcreg04n"]
+[gd_scene format=3 uid="uid://cpo5btcreg04n"]
 
 [ext_resource type="FontFile" uid="uid://cphoautskmof0" path="res://Assets/Fonts/PixelifySans.ttf" id="1_28flt"]
 [ext_resource type="Texture2D" uid="uid://dliedmpqsdnyn" path="res://Aesprite/background.png" id="1_48xlc"]
+
+[sub_resource type="Animation" id="Animation_1ehe0"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(428.5, -216)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Buttons/Play:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(395, 274.5)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Buttons/Profile:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(395, 410.5)]
+}
 
 [sub_resource type="Animation" id="Animation_48xlc"]
 resource_name = "open"
@@ -43,45 +82,6 @@ tracks/2/keys = {
 "values": [Vector2(395, -133.5), Vector2(395, 410.5)]
 }
 
-[sub_resource type="Animation" id="Animation_1ehe0"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Label:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(428.5, -216)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Buttons/Play:position")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(395, 274.5)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("Buttons/Profile:position")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(395, 410.5)]
-}
-
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_ce3w2"]
 _data = {
 &"RESET": SubResource("Animation_1ehe0"),
@@ -100,7 +100,7 @@ corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 
-[node name="MainMenu" type="Control"]
+[node name="MainMenu" type="Control" unique_id=2286545]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -108,7 +108,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Background" type="TextureRect" parent="."]
+[node name="Background" type="TextureRect" parent="." unique_id=1814577898]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -117,15 +117,13 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("1_48xlc")
 
-[node name="Animation" type="Node" parent="."]
+[node name="Animation" type="Node" parent="." unique_id=158818075]
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Animation"]
-libraries = {
-&"": SubResource("AnimationLibrary_ce3w2")
-}
-autoplay = "open"
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Animation" unique_id=663197407]
+libraries/ = SubResource("AnimationLibrary_ce3w2")
+autoplay = &"open"
 
-[node name="Label" type="Label" parent="Animation"]
+[node name="Label" type="Label" parent="Animation" unique_id=930206871]
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
@@ -143,9 +141,9 @@ Square"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Buttons" type="Node" parent="Animation"]
+[node name="Buttons" type="Node" parent="Animation" unique_id=67028724]
 
-[node name="Play" type="Button" parent="Animation/Buttons"]
+[node name="Play" type="Button" parent="Animation/Buttons" unique_id=1873555289]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -163,7 +161,7 @@ theme_override_font_sizes/font_size = 46
 theme_override_styles/normal = SubResource("StyleBoxFlat_n45e2")
 text = "Play"
 
-[node name="Profile" type="Button" parent="Animation/Buttons"]
+[node name="Profile" type="Button" parent="Animation/Buttons" unique_id=643344553]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -180,3 +178,6 @@ theme_override_fonts/font = ExtResource("1_28flt")
 theme_override_font_sizes/font_size = 46
 theme_override_styles/normal = SubResource("StyleBoxFlat_n45e2")
 text = "Profile"
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=964264008]
+position = Vector2(572, 322)
