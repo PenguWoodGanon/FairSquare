@@ -1,6 +1,7 @@
-[gd_scene load_steps=9 format=3 uid="uid://d0amhmwr56piy"]
+[gd_scene format=3 uid="uid://d0amhmwr56piy"]
 
 [ext_resource type="Texture2D" uid="uid://dt7i10xli7v4l" path="res://Assets/ColorPallette.png" id="1_dilhk"]
+[ext_resource type="Script" uid="uid://ornh3cm7gd5u" path="res://Scripts/level_1.gd" id="1_rf6l5"]
 [ext_resource type="PackedScene" uid="uid://cto4ib1rlyonn" path="res://Scenes/player.tscn" id="2_3mhv4"]
 [ext_resource type="FontFile" uid="uid://cphoautskmof0" path="res://Assets/Fonts/PixelifySans.ttf" id="3_3mhv4"]
 
@@ -45,45 +46,53 @@ texture_region_size = Vector2i(32, 32)
 tile_size = Vector2i(32, 32)
 sources/0 = SubResource("TileSetAtlasSource_3mhv4")
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_dilhk"]
-size = Vector2(64, 29)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_syshm"]
+size = Vector2(95.5, 15)
 
-[node name="Level1" type="Node2D"]
+[node name="Level1" type="Node2D" unique_id=1901259256]
+script = ExtResource("1_rf6l5")
 
-[node name="ColorRect" type="ColorRect" parent="."]
+[node name="Background" type="ColorRect" parent="." unique_id=1576856333]
 offset_left = -1014.0
 offset_top = -833.0
 offset_right = 1898.0
 offset_bottom = 602.0
 color = Color(0.7137255, 1, 1, 1)
 
-[node name="TileMapHard" type="TileMap" parent="."]
+[node name="TileMapHard" type="TileMap" parent="." unique_id=88258388]
 tile_set = SubResource("TileSet_syshm")
 format = 2
 layer_0/tile_data = PackedInt32Array(-65529, 0, 0, -65528, 0, 0, -65527, 0, 0, -65526, 0, 0, -65525, 0, 0, -65524, 0, 0, -65523, 0, 0, -65530, 0, 0, -131066, 0, 0, -196602, 0, 0, -262138, 0, 0, -327674, 0, 0, -393210, 0, 0, -65522, 0, 0, -65521, 0, 0, -65520, 0, 0, -65519, 0, 0, -65518, 0, 0, -458746, 0, 0, -458745, 0, 0, -458744, 0, 0, -458743, 0, 0, -458742, 0, 0, -458741, 0, 0, -458740, 0, 0, -458739, 0, 0, -458738, 0, 0, -458737, 0, 0, -458736, 0, 0, -458735, 0, 0, -458734, 0, 0, -65517, 0, 0, -65516, 65536, 2, -65515, 65536, 2, -65514, 65536, 2, -65513, 0, 0, -131049, 0, 0, -196585, 0, 0, -262121, 0, 0, -327657, 0, 0, -393193, 0, 0, -458729, 0, 0, -458730, 0, 0, -458731, 0, 0, -458732, 0, 0, -458733, 0, 0, 6, 0, 0, 7, 0, 0, 8, 0, 0, 9, 0, 0, 10, 0, 0, 11, 0, 0, 12, 0, 0, 13, 0, 0, 14, 0, 0, 18, 0, 0, 17, 0, 0, 16, 0, 0, 15, 0, 0, 23, 0, 0, 22, 0, 0, 21, 0, 0, 20, 0, 0, 19, 0, 0, -131060, 0, 0, -131057, 0, 0)
 
-[node name="TileMapSoft" type="TileMap" parent="."]
+[node name="TileMapSoft" type="TileMap" parent="." unique_id=1203472878]
 tile_set = SubResource("TileSet_rf6l5")
 format = 2
 layer_0/tile_data = PackedInt32Array(-131059, 65536, 0, -131058, 65536, 0)
 
-[node name="Player" parent="." instance=ExtResource("2_3mhv4")]
+[node name="Player" parent="." unique_id=212284262 instance=ExtResource("2_3mhv4")]
 position = Vector2(255, -65)
 
-[node name="Camera2D" type="Camera2D" parent="Player"]
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1104659412]
 
-[node name="Lava" type="Node" parent="."]
+[node name="Lava" type="Node" parent="." unique_id=1256255209]
 
-[node name="End" type="Node" parent="."]
+[node name="Area2D" type="Area2D" parent="Lava" unique_id=2130380834]
+position = Vector2(447, -48)
 
-[node name="Area2D" type="Area2D" parent="End"]
-position = Vector2(685, -15)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Lava/Area2D" unique_id=1371984969]
+position = Vector2(1, 9)
+shape = SubResource("RectangleShape2D_syshm")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="End/Area2D"]
-position = Vector2(3, -4)
-shape = SubResource("RectangleShape2D_dilhk")
+[node name="End" type="Node" parent="." unique_id=1715536520]
 
-[node name="Label" type="Label" parent="."]
+[node name="Area2D" type="Area2D" parent="End" unique_id=1948038554]
+position = Vector2(671, -40)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="End/Area2D" unique_id=900121340]
+position = Vector2(17.25, 9)
+shape = SubResource("RectangleShape2D_syshm")
+
+[node name="Label" type="Label" parent="." unique_id=1177730923]
 offset_left = 251.0
 offset_top = -154.0
 offset_right = 305.0
@@ -93,3 +102,6 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("3_3mhv4")
 theme_override_font_sizes/font_size = 50
 text = "Level 1"
+
+[connection signal="body_entered" from="Lava/Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="End/Area2D" to="." method="_on_end_body_entered"]
