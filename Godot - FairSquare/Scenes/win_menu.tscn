@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://c8vhaa1ojj7ip"]
+
+[ext_resource type="Script" uid="uid://ds830q66jm06r" path="res://Scripts/win_menu.gd" id="1_3al15"]
+[ext_resource type="FontFile" uid="uid://cphoautskmof0" path="res://Assets/Fonts/PixelifySans.ttf" id="1_k38nj"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wfow7"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="WinMenu" type="Control" unique_id=190086799]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_3al15")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1974991216]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.7137255, 0.6509804, 0.50980395, 1)
+
+[node name="Label" type="Label" parent="Background" unique_id=1014226269]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -147.5
+offset_right = 147.5
+offset_bottom = 204.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/line_spacing = 0
+theme_override_fonts/font = ExtResource("1_k38nj")
+theme_override_font_sizes/font_size = 84
+text = "You Win!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LS" type="Button" parent="." unique_id=28706699]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -166.0
+offset_top = -89.0
+offset_right = 166.0
+offset_bottom = 9.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_k38nj")
+theme_override_font_sizes/font_size = 46
+theme_override_styles/normal = SubResource("StyleBoxFlat_wfow7")
+text = "Level Select"
+
+[connection signal="pressed" from="LS" to="." method="_on_ls_pressed"]
